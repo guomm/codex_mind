@@ -1,0 +1,43 @@
+rule_set:
+  name: default-mvp-rules
+  version: 1
+rules:
+  - name: limit-up-chain-style-boost
+    group_name: style
+    enabled: true
+    weight: 1.0
+    input_metrics:
+      - chain_height
+      - promotion_rate
+    conditions:
+      - metric: chain_height
+        operator: ">="
+        value: 5
+      - metric: promotion_rate
+        operator: ">"
+        value: 0.35
+    effect:
+      field: chain_style_score
+      operation: add
+      value: 15
+    notes: 用于识别游资连板环境增强。
+  - name: market-breadth-repair
+    group_name: market_phase
+    enabled: true
+    weight: 1.0
+    input_metrics:
+      - market_breadth_score
+      - limit_down_count
+    conditions:
+      - metric: market_breadth_score
+        operator: ">"
+        value: 60
+      - metric: limit_down_count
+        operator: "<"
+        value: 10
+    effect:
+      field: rebound_score
+      operation: add
+      value: 10
+    notes: 用于识别指数见底后的修复环境。
+

@@ -1,0 +1,28 @@
+sources:
+  index_daily:
+    priority:
+      - akshare
+      - tushare
+    schedule: "15:39"
+    retry_count: 1
+  stock_daily:
+    priority:
+      - akshare
+      - tushare
+    schedule: "15:39"
+    retry_count: 1
+  limit_up:
+    priority:
+      - akshare
+      - eastmoney
+      - kaipanla
+    schedule: "16:39"
+    retry_count: 1
+  themes:
+    priority:
+      - ths
+      - eastmoney
+      - kaipanla
+    schedule: "17:39"
+    retry_count: 1
+

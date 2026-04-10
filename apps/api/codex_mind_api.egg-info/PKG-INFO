@@ -1,0 +1,17 @@
+Metadata-Version: 2.4
+Name: codex-mind-api
+Version: 0.1.0
+Summary: Short-term stock decision support API
+Requires-Python: >=3.8
+Requires-Dist: fastapi>=0.100
+Requires-Dist: uvicorn[standard]>=0.23
+Requires-Dist: sqlalchemy>=2.0
+Requires-Dist: alembic>=1.11
+Requires-Dist: pydantic<2,>=1.10
+Provides-Extra: data
+Requires-Dist: akshare>=1.0; extra == "data"
+Requires-Dist: tushare>=1.2; extra == "data"
+Requires-Dist: pandas>=1.5; extra == "data"
+Provides-Extra: dev
+Requires-Dist: pytest>=7; extra == "dev"
+Requires-Dist: ruff>=0.1; extra == "dev"

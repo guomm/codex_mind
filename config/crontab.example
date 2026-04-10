@@ -1,0 +1,5 @@
+39 15 * * 1-5 cd /path/to/codex_mind/apps/api && python -m app.cli.main fetch-after-close-base --trade-date today
+39 16 * * 1-5 cd /path/to/codex_mind/apps/api && python -m app.cli.main fetch-short-term-sentiment --trade-date today
+39 17 * * 1-5 cd /path/to/codex_mind/apps/api && python -m app.cli.main fetch-evening-supplement --trade-date today
+0 18 * * 1-5 cd /path/to/codex_mind/apps/api && python -m app.cli.main run-daily-diagnosis --trade-date today
+
